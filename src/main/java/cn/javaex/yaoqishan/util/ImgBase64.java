@@ -4,7 +4,7 @@ import java.io.FileInputStream;
 import java.io.IOException;
 import java.io.InputStream;
 
-import sun.misc.BASE64Encoder;
+import java.util.Base64;
 
 /**
  * 根据图片地址转换为base64编码字符串
@@ -22,8 +22,7 @@ public class ImgBase64 {
 			e.printStackTrace();
 		}
 		// 返回Base64编码过的字节数组字符串
-		BASE64Encoder encoder = new BASE64Encoder();
-		String imgStr = encoder.encode(data);
+		String imgStr = Base64.getEncoder().encodeToString(data);
 		
 		return "data:image/jpeg;base64,"+imgStr;
 	}
