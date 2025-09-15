@@ -1,6 +1,5 @@
 package cn.javaex.yaoqishan.service.user_info;
 
-import java.io.IOException;
 import java.io.UnsupportedEncodingException;
 import java.net.URLDecoder;
 import java.text.DateFormat;
@@ -39,8 +38,7 @@ import cn.javaex.yaoqishan.view.ActivateInfo;
 import cn.javaex.yaoqishan.view.UserInfo;
 import cn.javaex.yaoqishan.view.UserProfileInfo;
 import cn.javaex.yaoqishan.view.WebInfo;
-import sun.misc.BASE64Decoder;
-import sun.misc.BASE64Encoder;
+import java.util.Base64;
 
 @Service("UserInfoService")
 public class UserInfoService {
@@ -177,8 +175,7 @@ public class UserInfoService {
 		// 用户的登录名和密码
 		String userToken = Jiami.getInstance().encrypt(szLoginName) + "&&" + Jiami.getInstance().encrypt(szPassWord);
 		// 将用户名转为没有特殊字符的base64编码
-		BASE64Encoder encoder = new BASE64Encoder();
-		userToken = encoder.encode(userToken.getBytes());
+		userToken = Base64.getEncoder().encodeToString(userToken.getBytes());
 		
 		Map<String, Object> info = new HashMap<String, Object>();
 		info.put("UID", UID);
@@ -237,8 +234,7 @@ public class UserInfoService {
 		// 用户的登录名和密码
 		String userToken = Jiami.getInstance().encrypt(szLoginName) + "&&" + Jiami.getInstance().encrypt(szPassWord);
 		// 将用户名转为没有特殊字符的base64编码
-		BASE64Encoder encoder = new BASE64Encoder();
-		userToken = encoder.encode(userToken.getBytes());
+		userToken = Base64.getEncoder().encodeToString(userToken.getBytes());
 		
 		Map<String, Object> info = new HashMap<String, Object>();
 		info.put("UID", UID);
@@ -255,12 +251,11 @@ public class UserInfoService {
 	 */
 	public UserInfo getUserByUserToken(String userToken) throws QingException {
 		// userToken编码转换
-		BASE64Decoder decoder = new BASE64Decoder();
 		byte[] decoderBase64;
 		try {
-			decoderBase64 = decoder.decodeBuffer(userToken);
+			decoderBase64 = Base64.getDecoder().decode(userToken);
 			userToken = new String(decoderBase64);
-		} catch (IOException e) {
+		} catch (Exception e) {
 			throw new QingException(ErrorMsg.ERROR_100012);
 		}
 		
@@ -290,12 +285,11 @@ public class UserInfoService {
 	 */
 	public UserInfo getUserInfoByUserToken(String userToken) throws QingException {
 		// userToken编码转换
-		BASE64Decoder decoder = new BASE64Decoder();
 		byte[] decoderBase64;
 		try {
-			decoderBase64 = decoder.decodeBuffer(userToken);
+			decoderBase64 = Base64.getDecoder().decode(userToken);
 			userToken = new String(decoderBase64);
-		} catch (IOException e) {
+		} catch (Exception e) {
 			throw new QingException(ErrorMsg.ERROR_100012);
 		}
 		
